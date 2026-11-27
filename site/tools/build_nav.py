@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# OUTDATED - DO NOT RUN. The deployed pages already contain a nav and footer and
+# were edited directly (clean URLs, nav: Tokyo 2027 / How It Works / Champions /
+# History / News / Fund / Contact). Running this would insert a second nav and
+# footer on every page. Kept only for reference.
 """
 build_nav.py — WEC site-wide navigation and footer generator
 Inserts clean nav + mobile menu after <body> and footer before </body>.
@@ -12,8 +16,8 @@ import glob, os
 def desktop_nav():
     wec2027 = [
         ("National Championship Partners", "contact.html", False),
-        ("Become a Sponsor", "panama2026.html#sponsor", False),
-        ("Venue & Details", "panama2026.html", False),
+        ("Become a Sponsor", "tokyo-2027.html#sponsor", False),
+        ("Venue & Details", "tokyo-2027.html", False),
         ("The Announcement", "truth.html", False),
     ]
     championship = [
@@ -76,8 +80,8 @@ def desktop_nav():
         <summary class="mobile-accordion-title">WEC 2027</summary>
         <div class="mobile-accordion-content">
         <a href="contact.html" class="mobile-menu-link">National Championship Partners</a>
-        <a href="panama2026.html#sponsor" class="mobile-menu-link">Become a Sponsor</a>
-        <a href="panama2026.html" class="mobile-menu-link">Venue & Details</a>
+        <a href="tokyo-2027.html#sponsor" class="mobile-menu-link">Become a Sponsor</a>
+        <a href="tokyo-2027.html" class="mobile-menu-link">Venue & Details</a>
         <a href="truth.html" class="mobile-menu-link">The Announcement</a>
         </div>
       </details>
@@ -138,8 +142,8 @@ def footer():
         <h4 style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cinnamon); margin-bottom: 1rem;">WEC 2027</h4>
         <ul style="list-style: none; padding: 0; margin: 0;">
           <li style="margin-bottom: 0.5rem;"><a href="contact.html" style="font-size: 0.875rem; color: var(--text-muted);">National Organisers</a></li>
-          <li style="margin-bottom: 0.5rem;"><a href="panama2026.html#sponsor" style="font-size: 0.875rem; color: var(--text-muted);">Become a Sponsor</a></li>
-          <li style="margin-bottom: 0.5rem;"><a href="panama2026.html" style="font-size: 0.875rem; color: var(--text-muted);">Venue & Details</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="tokyo-2027.html#sponsor" style="font-size: 0.875rem; color: var(--text-muted);">Become a Sponsor</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="tokyo-2027.html" style="font-size: 0.875rem; color: var(--text-muted);">Venue & Details</a></li>
           <li style="margin-bottom: 0.5rem;"><a href="truth.html" style="font-size: 0.875rem; color: var(--text-muted);">The Announcement</a></li>
         </ul>
       </div>
