@@ -1,0 +1,13 @@
+# Retired WEC 2026 Panama URLs
+/panama-2026 /statement 301
+/panama-2026/ /statement 301
+/live/wec-2026-panama /statement 301
+/live/wec-2026-panama/ /statement 301
+
+# Tokyo page was previously served at a Panama-named URL
+/panama2026 /tokyo-2027 301
+/panama2026.html /tokyo-2027 301
+
+# Champions live on the history page
+/champions /history 301
+/champions/ /history 301
