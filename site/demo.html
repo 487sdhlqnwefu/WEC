@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo | World Espresso Championship</title>
+<meta name="description" content="Experience the World Espresso Championship platform — live scoring, brackets, and blind judging in real time.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://worldespressochampionship.com/demo.html">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+  .demo-page { display: flex; flex-direction: column; height: 100vh; }
+  .demo-header {
+    flex-shrink: 0;
+    background: var(--espresso);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .demo-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .demo-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .demo-back:hover { color: var(--sand); }
+  .demo-back svg { width: 1rem; height: 1rem; }
+  .demo-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .demo-brand img { height: 2.25rem; width: auto; }
+  .demo-brand-text .demo-brand-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--sand);
+  }
+  .demo-brand-text .demo-brand-sub {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .demo-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .demo-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cinnamon);
+    background: rgba(153, 77, 39, 0.15);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(153, 77, 39, 0.3);
+  }
+  .demo-cta {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    background: var(--copper);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    transition: all 0.2s;
+  }
+  .demo-cta:hover { background: var(--cinnamon); color: var(--sand); }
+  .demo-frame {
+    flex: 1;
+    border: none;
+    width: 100%;
+    height: 100%;
+    background: #1a1410;
+  }
+  @media (max-width: 768px) {
+    .demo-header { padding: 0.5rem 1rem; }
+    .demo-brand-text { display: none; }
+    .demo-badge { display: none; }
+    .demo-cta { padding: 0.4rem 0.75rem; font-size: 0.625rem; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-page">
+  <div class="demo-header">
+    <div class="demo-header-left">
+      <a class='demo-back' href='/'>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Site
+      </a>
+      <div class="demo-brand">
+        <img src="logo-white.png" alt="WEC">
+        <div class="demo-brand-text">
+          <div class="demo-brand-title">WORLD ESPRESSO CHAMPIONSHIP</div>
+          <div class="demo-brand-sub">Live Scoring Platform — Demonstration</div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-header-right">
+      <span class="demo-badge">Simulation</span>
+      <a class='demo-cta' href='/contact'>Partner With Us</a>
+    </div>
+  </div>
+  <iframe id="demoFrame" class="demo-frame" src="https://platform.worldespressochampionship.com/" title="WEC Live Scoring Platform" allow="fullscreen" loading="lazy"></iframe>
+  <script>
+    /* FIX-4: pass UTM params from parent URL into the iframe + analytics */
+    (function(){
+      var frame = document.getElementById('demoFrame');
+      var params = new URLSearchParams(window.location.search);
+      var utmKeys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+      var hasUtm = false;
+      var utmParams = new URLSearchParams();
+      utmKeys.forEach(function(k){ if(params.has(k)){ utmParams.set(k, params.get(k)); hasUtm = true; } });
+      if(hasUtm && frame){
+        var src = new URL(frame.src);
+        utmParams.forEach(function(v,k){ src.searchParams.set(k,v); });
+        frame.src = src.toString();
+      }
+      /* Log UTM data locally for sponsor outreach tracking */
+      var utmData = {};
+      utmParams.forEach(function(v,k){ utmData[k] = v; });
+      utmData.landedAt = new Date().toISOString();
+      try { sessionStorage.setItem('wec:demo:utm', JSON.stringify(utmData)); } catch(e) {}
+
+      /* Listen for demo events from the iframe */
+      window.addEventListener('message', function(e){
+        if(!e.data || !e.data.type) return;
+        var data = JSON.parse(sessionStorage.getItem('wec:demo:utm') || '{}');
+        data.event = e.data.type;
+        data.timestamp = new Date().toISOString();
+        try { sessionStorage.setItem('wec:demo:utm', JSON.stringify(data)); } catch(e) {}
+        /* Log to console for verification (visible in DevTools) */
+        console.log('[WEC Analytics]', e.data.type, data);
+        /* Simple ping — replace endpoint with your analytics provider */
+        if(window.fetch){
+          fetch('https://httpbin.org/get?event=' + encodeURIComponent(e.data.type) + '&' + utmParams.toString(), {mode:'no-cors'}).catch(function(){});
+        }
+      });
+    })();
+  </script>
+</div>
+</body>
+</html>
