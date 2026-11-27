@@ -89,7 +89,7 @@ const ROUTES = [
       name: "World Espresso Championship",
       alternateName: "WEC",
       url: SITE,
-      logo: `${SITE}/assets/logo-white.png`,
+      logo: `${SITE}/assets/logo-original.png`,
       email: FACTS.email,
       sameAs: ["https://www.instagram.com/worldespressochampionship"],
       description: FACTS.identity,

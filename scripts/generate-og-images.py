@@ -115,7 +115,7 @@ def compose(
     draw = ImageDraw.Draw(base)
 
     # Logo
-    logo_path = ASSETS / "logo-white.png"
+    logo_path = ASSETS / "logo-original.png"
     if logo_path.exists():
         logo = Image.open(logo_path).convert("RGBA")
         logo = ImageOps.contain(logo, (72, 72), Image.Resampling.LANCZOS)
@@ -144,17 +144,49 @@ def compose(
     return out_path
 
 
+def logo_card(filename: str = "home.jpg") -> Path:
+    """Homepage / default share card: official colour logo on a cream panel."""
+    cream_panel = (245, 236, 220)
+    base = Image.new("RGB", (W, H), ESPRESSO)
+    draw = ImageDraw.Draw(base)
+
+    panel_w = 540
+    draw.rectangle([0, 0, panel_w, H], fill=cream_panel)
+
+    logo = Image.open(ASSETS / "logo-original.png").convert("RGBA")
+    logo = ImageOps.contain(logo, (400, 400), Image.Resampling.LANCZOS)
+    lx = (panel_w - logo.width) // 2
+    ly = (H - logo.height) // 2
+    base.paste(logo, (lx, ly), logo)
+
+    text_x = panel_w + 56
+    text_max = W - text_x - 56
+    font_eye = load_font(24, bold=True)
+    font_title = load_font(60, bold=True)
+    font_sub = load_font(28, bold=False)
+    font_foot = load_font(22, bold=False)
+
+    draw = ImageDraw.Draw(base)
+    y = 170
+    draw.text((text_x, y), "WORLD ESPRESSO CHAMPIONSHIP", font=font_eye, fill=CINNAMON)
+    y += 44
+    draw.rectangle([text_x, y, text_x + 72, y + 5], fill=CINNAMON)
+    y += 34
+    y = draw_wrapped(draw, "The cup is the only judge.", (text_x, y), font_title, CREAM, text_max, line_gap=12)
+    y += 18
+    draw_wrapped(draw, "Controlled. Blind. Published.", (text_x, y), font_sub, SAND, text_max, line_gap=8)
+    draw.text((text_x, H - 64), "worldespressochampionship.com", font=font_foot, fill=(160, 140, 110))
+
+    out_path = OUT / filename
+    base.save(out_path, "JPEG", quality=90, optimize=True)
+    print(f"Wrote {out_path} ({out_path.stat().st_size // 1024} KB)")
+    return out_path
+
+
 def main() -> None:
+    logo_card("home.jpg")
+
     cards = [
-        dict(
-            filename="home.jpg",
-            photo=ASSETS / "event-2.jpg",
-            eyebrow="World Espresso Championship",
-            title="The cup is the only judge",
-            subtitle="Controlled. Blind. Published.",
-            focal=(0.5, 0.32),
-            photo_side="right",
-        ),
         dict(
             filename="panama-2026.jpg",
             photo=ASSETS / "event-36.jpg",

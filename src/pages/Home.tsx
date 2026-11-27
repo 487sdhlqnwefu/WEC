@@ -45,7 +45,7 @@ export default function Home() {
           name: "World Espresso Championship",
           alternateName: "WEC",
           url: SITE_URL,
-          logo: `${SITE_URL}/assets/logo-white.png`,
+          logo: `${SITE_URL}/assets/logo-original.png`,
           email: WEC_FACTS.organisation.founderEmail,
           sameAs: ["https://www.instagram.com/worldespressochampionship"],
         }}
