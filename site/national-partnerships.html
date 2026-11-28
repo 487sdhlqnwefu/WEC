@@ -62,6 +62,8 @@
 .np-hero-inner { position: relative; z-index: 1; max-width: 52rem; text-align: center; margin: 0 auto; }
 .np-hero h1 { font-size: clamp(2.25rem, 5.5vw, 4rem); margin: 0 0 1.25rem; line-height: 1.08; }
 .np-sub { font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 400; line-height: 1.7; color: var(--text-secondary); margin: 0 auto 2rem; }
+#np-form { scroll-margin-top: 5rem; }
+.np-cta { margin: 1.75rem 0 0; }
 .np-callout { margin: 0 auto; padding: 1rem 1.5rem; border-left: 3px solid var(--cinnamon); background: rgba(153,77,39,0.1); border-radius: var(--radius-lg); color: var(--sand); font-size: 0.9375rem; line-height: 1.7; text-align: left; max-width: 44rem; }
 .np-body { max-width: 52rem; margin: 0 auto; }
 .np-body h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); color: var(--sand); margin: 3rem 0 1rem; }
@@ -123,7 +125,7 @@
       <a class='nav-link' href='/contact'>Contact</a>
     </div>
     <div class="nav-actions">
-      <a class='wec-btn wec-btn-primary wec-btn-sm' href='/tokyo-2027#sponsor'>Partner for Tokyo</a>
+      <a class='wec-btn wec-btn-primary wec-btn-sm' href='/tokyo-2027#sponsor'>Sponsor Tokyo</a>
     </div>
     <button class="mobile-toggle" onclick="openMenu()" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -135,7 +137,7 @@
   <button class="mobile-menu-close" onclick="closeMenu()" aria-label="Close menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
-  <a class='wec-btn wec-btn-primary' href='/tokyo-2027#sponsor' style='width:100%;margin-bottom:0.75rem;'>Partner for Tokyo</a>
+  <a class='wec-btn wec-btn-primary' href='/tokyo-2027#sponsor' style='width:100%;margin-bottom:0.75rem;'>Sponsor Tokyo</a>
   <a class='mobile-menu-link' href='/tokyo-2027'>Tokyo 2027</a>
   <a class='mobile-menu-link' href='/platform#how-it-works'>How It Works</a>
   <a class='mobile-menu-link' href='/history#champions'>Champions</a>
@@ -158,6 +160,7 @@
     <h1>Run your country's championship.</h1>
     <h2 class="np-sub">The World Espresso Championships national partnership — a two-year, exclusive partnership to build your country's espresso competition, with full WEC event software, published scoring, and a revenue share that stays in your country.</h2>
     <blockquote class="np-callout">World Final: Tokyo, 2 May 2027 · 32 national champions · Applications open 5 December 2026</blockquote>
+    <p class="np-cta"><a class="wec-btn wec-btn-primary wec-btn-lg" href="#np-form">Apply now</a></p>
   </div>
 </section>
 
@@ -201,7 +204,7 @@
         </tbody>
       </table>
     </div>
-    <blockquote class="np-callout">Tier is set at application from published World Bank income bands and a market-maturity assessment. The fee buys the full two-year software term, operational support, WEC logo use, and the <a class="np-quiet-link" href="https://scev2.kimi.page">education materials</a> to run the event. Free throwdown software remains free for everyone, partnership or not.</blockquote>
+    <blockquote class="np-callout">Tier is set at application from published World Bank income bands and a market-maturity assessment. The fee buys the full two-year software term, operational support, WEC logo use, and the <a class="np-quiet-link" href="https://specialtycoffee.education">education materials</a> to run the event. Free throwdown software remains free for everyone, partnership or not.</blockquote>
 
     <h2>Other partnership types</h2>
     <ul>
@@ -214,11 +217,12 @@
     <h2 id="how-to-apply">How to apply</h2>
     <ol>
       <li><strong>Check the gates</strong> (pass/fail, published): registered in-country entity; one accountable manager; written acceptance of the non-negotiables; application fee paid; your tier's fee affordable for you; no undisclosed conflicts of interest.</li>
-      <li><strong>Apply</strong> — written application + your event marketing/operations budget plan. Application fee: USD 200, all tiers. The application fee funds the disclosed review: every applicant receives their rubric scores and written feedback, and unsuccessful applicants who reapply within two cycles have the fee credited.</li>
+      <li><strong>Apply</strong> — written application + your event marketing/operations budget plan. Application fee: USD 200, all tiers. The application fee funds the disclosed review: every applicant receives their rubric scores and written feedback, and unsuccessful applicants who reapply within two cycles have the fee credited.<!--np-fee-line--></li>
       <li><strong>Scoring (25% each):</strong> capability &amp; experience · financial viability &amp; commitment · community standing · charter alignment (competitor-first conviction, transparency comfort).</li>
       <li><strong>Timeline:</strong> applications open 5 December 2026, close 16 January 2027. Interviews follow; decisions announced from 30 January 2027, partnerships signed and scheduled.</li>
       <li><strong>Feedback</strong> goes to every applicant, successful or not. Unsuccessful applicants may reapply; reapplication within two cycles credits the application fee.</li>
     </ol>
+    <p style="margin: 1.75rem 0 0;"><a class="wec-btn wec-btn-secondary wec-btn-lg" href="#np-form">Start your application</a></p>
 
     <h2 id="safeguards">Safeguards</h2>
     <ul>
@@ -240,14 +244,15 @@
   </div>
 </section>
 
-<section class="wec-section" id="apply">
+<section class="wec-section" id="np-form">
+  <a id="apply" aria-hidden="true" tabindex="-1"></a>
   <div class="wec-container">
     <div class="np-form">
       <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
         <h2>Application form</h2>
         <p>Fields marked <span class="np-req" style="color: var(--cinnamon-light);">*</span> are required. Application fee: USD 200, all tiers.</p>
       </div>
-      <form id="np-form" name="wec-national-partnership" method="POST" action="/national-partnerships" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+      <form id="np-application-form" name="wec-national-partnership" method="POST" action="/application-received" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="wec-national-partnership">
         <p class="np-hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <fieldset>
@@ -358,10 +363,11 @@
   var country = document.getElementById('np-country');
   var tier = document.getElementById('np-tier');
   var note = document.getElementById('np-tier-note');
-  var form = document.getElementById('np-form');
+  var form = document.getElementById('np-application-form');
   var status = document.getElementById('np-status');
   var submit = document.getElementById('np-submit');
   var DEFAULT_NOTE = note.textContent;
+  var FEE_URL = '';
 
   Object.keys(BANDS).forEach(function (name) {
     var o = document.createElement('option');
@@ -390,12 +396,23 @@
     submit.disabled = true; say('is-ok', 'Sending your application…');
     fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form) })
       .then(function (r) {
-        if (!r.ok) throw new Error('status ' + r.status);
-        form.reset(); note.textContent = DEFAULT_NOTE;
-        say('is-ok', 'Application received. Thank you. Every applicant receives rubric scores and written feedback.');
+        return r.text().then(function (body) {
+          if (!r.ok || body.indexOf('data-np-received') === -1) throw new Error('receipt not confirmed (' + r.status + ')');
+          form.reset(); note.textContent = DEFAULT_NOTE;
+          status.className = 'np-status is-ok';
+          status.textContent = 'Application received. Thank you. Every applicant receives rubric scores and written feedback.';
+          if (FEE_URL) {
+            var p = document.createElement('p'); p.style.margin = '0.75rem 0 0';
+            p.appendChild(document.createTextNode('Application fee: USD 200, all tiers. '));
+            var a = document.createElement('a'); a.href = FEE_URL; a.textContent = 'Pay the application fee'; a.style.textDecoration = 'underline';
+            p.appendChild(a);
+            p.appendChild(document.createTextNode('. Your application enters review once the fee is received. An unpaid application is never silently dropped — we email you.'));
+            status.appendChild(p);
+          }
+        });
       })
       .catch(function () {
-        say('is-err', 'Your application could not be sent. Please try again, or email tristan@worldespressochampionship.com.');
+        say('is-err', 'We could not confirm that your application was received. Please try again, or email tristan@worldespressochampionship.com.');
       })
       .then(function () { submit.disabled = false; });
   });
@@ -463,6 +480,7 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
         </ul>
       </div>
     </div>
+    <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin: 2rem 0 0; line-height: 1.6;">The World Espresso Championship is an independent competition and is not affiliated with any other coffee competition or association.</p>
     <div class="footer-bottom">
       <p>&copy; 2026 World Espresso Championship. All rights reserved.</p>
       <div class="footer-bottom-links"><a href='/contact'>Privacy Policy</a><a href='/contact'>Terms of Service</a></div>
